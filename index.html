@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWW//:INFOSURABAYA.COM</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            background: #006432; /* Hijau Pemkot */
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            margin: auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-container img { width: 45px; height: auto; }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .title { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+        .logo-text .subtitle { font-size: 9px; text-transform: uppercase; opacity: 0.8; }
+
+        /* NAVIGASI MENU */
+        .menu { display: flex; gap: 15px; align-items: center; }
+        .menu a { color: white; text-decoration: none; font-size: 14px; cursor: pointer; }
+
+        /* DROPDOWN TELEPORT */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content-new {
+            display: none;
+            position: absolute;
+            background: #004d26;
+            min-width: 160px;
+            top: 35px;
+            right: 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1001;
+        }
+        .dropdown-content-new a {
+            color: white !important;
+            padding: 12px;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .dropdown-content-new a:hover { background: #006432; color: #ffcc00 !important; }
+
+        /* KONTEN */
+        .container {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .image-box { text-align: center; margin: 20px 0; position: relative; }
+        .image-box img { width: 100%; border-radius: 10px; }
+        
+        .wm-text {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px; font-weight: bold;
+            color: rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px; border-radius: 8px;
+            pointer-events: none;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #006432; color: white; }
+
+        /* MODAL */
+        .modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 2000;
+        }
+        .modal-content {
+            background: white; width: 300px;
+            margin: 15% auto; padding: 25px; border-radius: 15px;
+        }
+
+        .music-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #006432; border: none; color: white;
+            width: 50px; height: 50px; border-radius: 50%;
+            cursor: pointer; z-index: 999;
+        }
+
+        /* ANIMASI SCROLL */
+        section { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+        section.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="#home" class="logo-container">
+            <img src="LogoSurabaya.png" alt="Logo">
+            <div class="logo-text">
+                <span class="title">INFO SURABAYA</span>
+                <span class="subtitle">Gotong Royong Menuju Kota Dunia</span>
+            </div>
+        </a>
+        <nav class="menu">
+            <div class="dropdown">
+                <a onclick="toggleTeleport()" id="teleportBtn">Menu Teleport ▸</a>
+                <div id="teleportContent" class="dropdown-content-new">
+                    <a href="#home" onclick="closeTeleport()">🏠 Home</a>
+                    <a href="#sejarah" onclick="closeTeleport()">📜 Sejarah</a>
+                    <a href="#wisata" onclick="closeTeleport()">🏞️ Wisata</a>
+                    <a href="#kuliner" onclick="closeTeleport()">🍜 Kuliner</a>
+                </div>
+            </div>
+            <a onclick="openAbout()">About</a>
+            <a onclick="openBug()" style="background:#e74c3c; padding: 5px 10px; border-radius: 5px; font-weight:bold;">Bug</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="container">
+        <h1>Info Kota Surabaya</h1>
+        <p><strong>Surabaya</strong> adalah pusat pemerintahan dan ekonomi Jawa Timur. Dikenal sebagai <strong>Kota Pahlawan</strong> karena sejarah perjuangan arek-arek Suroboyo yang luar biasa!</p>
+        <p>Kota ini menggabungkan modernitas metropolitan dengan warisan sejarah kolonial yang masih terjaga.</p>
+    </section>
+
+    <section id="sejarah" class="container">
+    <h2>📜 Sejarah & Hari Pahlawan</h2>
+    <p>Nama <strong>Surabaya</strong> secara etimologis berasal dari legenda pertarungan antara <strong>Sura</strong> (ikan hiu) dan <strong>Baya</strong> (buaya). Pertempuran ini melambangkan kegigihan rakyat dalam mempertahankan wilayah dari ancaman luar.</p>
+    
+    <p>Secara historis, Surabaya dikukuhkan sebagai <strong>Kota Pahlawan</strong> karena peristiwa heroik pada <strong>10 November 1945</strong>. Dipicu oleh tewasnya <strong>Jenderal Mallaby</strong> dan pidato semangat dari <strong>Bung Tomo</strong>, arek-arek Suroboyo berjuang mati-matian melawan tentara Sekutu. Meskipun kalah dalam persenjataan, semangat <strong>pantang menyerah</strong> mereka berhasil menggetarkan dunia dan menjadi tonggak kemerdekaan Indonesia.</p>
+    
+    <p style="font-size: 12px; color: grey;">Sumber: <strong>Dinas Perpustakaan dan Kearsipan Kota Surabaya</strong></p>
+</section>
+
+<section id="wisata" class="container">
+    <h2>🏞️ Wisata Wajib Dikunjungi</h2>
+    <div class="image-box watermark">
+        <img src="PatungSurabaya.jpg" alt="Patung Sura dan Baya, Ikon Kota Surabaya">
+        <div class="wm-text">Info Surabaya</div>
+        
+        <p style="font-size: 14px; color: #555; margin-top: 10px; font-style: italic;">
+            Patung Sura dan Baya – Ikon legendaris yang melambangkan keberanian dan asal-usul nama kota Surabaya.
+        </p>
+        <p style="font-size: 12px; color: #777; margin-top: 5px;">
+            Sumber Gambar: 
+            <a href="https://ikbis.ac.id/tentang-surabaya/" target="_blank" style="color: #006432; text-decoration: none; font-weight: bold;">
+                IKBIS Tentang Surabaya
+            </a>
+        </p>
+    </div>
+
+    <p>Surabaya menawarkan perpaduan wisata sejarah, religi, dan modernitas yang memukau:</p>
+    <ul>
+        <li><strong>Tugu Pahlawan:</strong> Monumen setinggi <strong>41 meter</strong> yang menjadi landmark utama untuk mengenang jasa pejuang 10 November.</li>
+        <li><strong>Tunjungan Romansa:</strong> Kawasan jalan legendaris bergaya <strong>retro</strong> yang kini menjadi pusat seni, kuliner malam, dan hiburan kreatif.</li>
+        <li><strong>Monkasel (Monumen Kapal Selam):</strong> Museum unik dari kapal selam asli <strong>KRI Pasopati 410</strong> milik TNI AL yang diletakkan di pinggir Kali Mas.</li>
+        <li><strong>Jembatan Suramadu:</strong> Jembatan <strong>terpanjang di Indonesia</strong> yang menghubungkan Surabaya dengan Pulau Madura, sangat indah saat malam hari.</li>
+    </ul>
+    <p style="font-size: 12px; color: grey;">Sumber Teks: <strong>Portal Pariwisata Resmi (Tiket Wisata Surabaya) & IKBIS</strong></p>
+</section>
+
+
+
+           <section id="kuliner" class="container">
+    <h2>🍜 Surga Kuliner Petis</h2>
+    <p>Kuliner Surabaya identik dengan rasa yang <strong>kuat, gurih,</strong> dan penggunaan <strong>petis udang</strong> kualitas tinggi:</p>
+    
+    <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
+        <tr style="background: #006432; color: white;">
+            <th style="padding: 10px; border: 1px solid #ddd;">Menu</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Penjelasan Detail</th>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Rawon</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sup daging kuah hitam pekat dari <strong>kluwek</strong>, disajikan dengan tauge pendek dan telur asin.</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Rujak Cingur</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Campuran sayur, buah, dan <strong>cingur (hidung sapi)</strong> dengan siraman bumbu petis kacang yang kental.</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Lontong Balap</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sajian lontong dengan tauge melimpah, tahu goreng, dan <strong>lentho</strong> (perkedel kacang tunggak).</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Sate Klopo</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sate daging yang dibalur <strong>parutan kelapa</strong> berbumbu sebelum dibakar, memberikan aroma sangat gurih.</td>
+        </tr>
+    </table>
+
+    <div style="margin-top: 20px; line-height: 1.6;">
+        <p>Selain daftar di atas, ada hal unik dari budaya kuliner Surabaya yang wajib kamu tahu. Hampir semua masakan otentik di sini menggunakan <strong>Petis</strong> sebagai bahan utama atau pelengkap. Petis Surabaya terkenal memiliki aroma udang yang tajam dan tekstur yang pekat, memberikan cita rasa <strong>"umami"</strong> alami yang tidak ditemukan di daerah lain.</p>
+        
+        <p>Bagi pecinta pedas, kuliner Surabaya adalah surga karena banyak makanan yang disajikan dengan <strong>sambal bajak</strong> atau sambal terasi yang menggugah selera. Untuk pengalaman makan yang lebih seru, cobalah mengunjungi sentra kuliner malam seperti di kawasan <strong>Kya-Kya Kembang Jepun</strong> atau warung tenda di sepanjang jalanan protokol yang menawarkan suasana kota yang hidup.</p>
+        
+        <p>Jangan lupa untuk menutup perjalanan kuliner kamu dengan segelas <strong>Es Sinom</strong> yang segar, minuman tradisional dari daun asam muda yang dipercaya berkhasiat menjaga kebugaran tubuh setelah menyantap makanan berminyak.</p>
+    </div>
+    
+    <p style="margin-top: 25px; text-align: center;"><strong>Buruan cobain Surabayanersss!!! 😎🔥</strong></p>
+    <p style="font-size: 12px; color: grey;">Sumber: <strong>Katalog Warisan Budaya Indonesia & Rekomendasi Kuliner Lokal</strong></p>
+</section>
+
+</main>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+<audio id="music" loop><source src="laguKhas.mp3" type="audio/mpeg"></audio>
+
+<div class="modal" id="bugModal">
+    <div class="modal-content">
+        <h3>Lapor Bug 🐞</h3>
+        <input id="bugNama" placeholder="Nama kamu" style="width:100%; margin-bottom:10px; padding:5px;">
+        <textarea id="bugText" placeholder="Pesan bug..." style="width:100%; height:80px; padding:5px;"></textarea>
+        <button onclick="kirimBug()" style="background:#006432; color:white; border:none; padding:10px; border-radius:5px; width:100%;">Kirim WA</button>
+        <button onclick="closeBug()" style="background:#eee; border:none; padding:10px; border-radius:5px; width:100%; margin-top:5px;">Batal</button>
+    </div>
+</div>
+
+<div class="modal" id="aboutModal">
+    <div class="modal-content">
+        <h3>About</h3>
+        <p>Dibuat oleh talenta muda usia 14 tahun dari Surabaya. Bangga jadi Arek Suroboyo! ⚡</p>
+        <button onclick="closeAbout()" style="background:#006432; color:white; border:none; padding:10px; border-radius:5px; width:100%;">Tutup</button>
+    </div>
+</div>
+
+<script>
+    // FUNGSI TELEPORT
+    function toggleTeleport() {
+        var content = document.getElementById("teleportContent");
+        var btn = document.getElementById("teleportBtn");
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.innerHTML = "Menu Teleport ▸";
+        } else {
+            content.style.display = "block";
+            btn.innerHTML = "Menu Teleport ▾";
+        }
+    }
+    function closeTeleport() {
+        document.getElementById("teleportContent").style.display = "none";
+        document.getElementById("teleportBtn").innerHTML = "Menu Teleport ▸";
+    }
+
+    // MUSIK
+    function toggleMusic() {
+        var music = document.getElementById("music");
+        music.paused ? music.play() : music.pause();
+    }
+
+    // MODAL
+    function openBug() { document.getElementById("bugModal").style.display = "block"; }
+    function closeBug() { document.getElementById("bugModal").style.display = "none"; }
+    function openAbout() { document.getElementById("aboutModal").style.display = "block"; }
+    function closeAbout() { document.getElementById("aboutModal").style.display = "none"; }
+
+    function kirimBug() {
+        let nama = document.getElementById("bugNama").value || "Anonim";
+        let text = document.getElementById("bugText").value;
+        if (!text) return alert("Isi dulu!");
+        window.open(`https://wa.me/6285738292521?text=${encodeURIComponent("Bug dari " + nama + ": " + text)}`, '_blank');
+    }
+
+    // ANIMASI
+    function reveal() {
+        document.querySelectorAll("section").forEach(sec => {
+            if (sec.getBoundingClientRect().top < window.innerHeight - 100) sec.classList.add("show");
+        });
+    }
+    window.addEventListener("scroll", reveal);
+    window.onload = reveal;
+    window.onclick = function(e) { if (!e.target.matches('#teleportBtn')) closeTeleport(); }
+</script>
+
+<footer style="text-align: center; padding: 40px 20px; color: #777; font-size: 14px;">
+    <hr style="border: 0; border-top: 1px solid #ddd; width: 80%; margin: 20px auto;">
+    <p>Ingin tahu lebih banyak tentang perkembangan kota kami?</p>
+    <p>
+        Lihat informasi selengkapnya di situs resmi 
+        <a href="https://www.surabaya.go.id/" target="_blank" style="color: #006432; text-decoration: none; font-weight: bold;">
+            Pemerintah Kota Surabaya
+        </a>
+    </p>
+    <p style="font-size: 12px; margin-top: 10px;">&copy; 2024 Portal Info Surabaya - Dibuat dengan semangat Arek Suroboyo</p>
+</footer>
+
+
+</body>
+</html>
